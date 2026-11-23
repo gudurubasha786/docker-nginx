@@ -13,8 +13,9 @@ RUN apt-get update \
 
 COPY nginx.default.conf /etc/nginx/
 COPY docker-entrypoint.sh /tmp/
-RUN chmod +x /tmp/docker-entrypoint.sh \
-&& chgrp -R 0 /etc/nginx /var/cache/nginx /var/run \
-&& chmod -R g+rwX /etc/nginx /var/cache/nginx /var/run
+RUN rm -f /etc/nginx/conf.d/default.conf \
+&& chmod +x /tmp/docker-entrypoint.sh \
+&& chgrp -R 0 /etc/nginx /var/cache/nginx /var/run /var/log/nginx \
+&& chmod -R g+rwX /etc/nginx /var/cache/nginx /var/run /var/log/nginx
 
 CMD ["/bin/bash", "/tmp/docker-entrypoint.sh"]
